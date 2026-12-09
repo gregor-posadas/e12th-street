@@ -1,0 +1,15 @@
+Models on the East 12th Street page
+===================================
+
+Plants (plant_*.glb)
+--------------------
+From Poly Haven, https://polyhaven.com. All CC0 1.0 (public domain): https://creativecommons.org/publicdomain/zero/1.0/
+No credit is required; it is given here with thanks. Converted for the page by gen/web/pack_plants.py
+(one clump taken from each scatter set, thinned to at most 1,200 triangles, pictures shrunk to 512 px).
+
+plant_grass_a.glb    Grass Medium 01, by Rob Tuytel and Rico Cilliers. Poly Haven, CC0.  https://polyhaven.com/a/grass_medium_01
+plant_grass_b.glb    Grass Medium 02, by Rico Cilliers. Poly Haven, CC0.  https://polyhaven.com/a/grass_medium_02
+plant_lawn_a.glb     Grass Bermuda 01, by Rico Cilliers. Poly Haven, CC0.  https://polyhaven.com/a/grass_bermuda_01
+plant_flower_a.glb   Flower Gazania, by James Ray Cock and Jenelle van Heerden. Poly Haven, CC0.  https://polyhaven.com/a/flower_gazania
+plant_flower_b.glb   Flower Empodium, by Jenelle van Heerden and Rico Cilliers. Poly Haven, CC0.  https://polyhaven.com/a/flower_empodium
+plant_shrub_a.glb    Fern 02, by Rob Tuytel and Rico Cilliers. Poly Haven, CC0.  https://polyhaven.com/a/fern_02

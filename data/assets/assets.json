@@ -1,0 +1,524 @@
+{
+ "car": {
+  "file": "car.glb",
+  "tris": 35850,
+  "min": [
+   -1.081,
+   0.003,
+   -2.421
+  ],
+  "max": [
+   1.081,
+   1.431,
+   2.317
+  ],
+  "parts": [
+   "body",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rear"
+  ],
+  "kb": 1820
+ },
+ "car_far": {
+  "file": "car_far.glb",
+  "tris": 7170,
+  "min": [
+   -1.075,
+   0.004,
+   -2.423
+  ],
+  "max": [
+   1.083,
+   1.435,
+   2.326
+  ],
+  "parts": [
+   "body",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rear"
+  ],
+  "kb": 493
+ },
+ "tree_linden": {
+  "file": "tree_linden.glb",
+  "tris": 10221,
+  "min": [
+   -1.687,
+   -1.024,
+   -2.144
+  ],
+  "max": [
+   1.877,
+   5.211,
+   1.744
+  ],
+  "parts": [
+   "tree_linden",
+   "tree_linden.001"
+  ],
+  "kb": 666
+ },
+ "tree_oak": {
+  "file": "tree_oak.glb",
+  "tris": 20303,
+  "min": [
+   -6.135,
+   -0.841,
+   -5.142
+  ],
+  "max": [
+   3.861,
+   13.365,
+   3.881
+  ],
+  "parts": [
+   "tree_oak",
+   "tree_oak.001"
+  ],
+  "kb": 1497
+ },
+ "tree_melia": {
+  "file": "tree_melia.glb",
+  "tris": 27085,
+  "min": [
+   -2.999,
+   -0.919,
+   -3.642
+  ],
+  "max": [
+   2.633,
+   6.524,
+   3.932
+  ],
+  "parts": [
+   "tree_melia",
+   "tree_melia.001",
+   "tree_melia.002"
+  ],
+  "kb": 1462
+ },
+ "tree_palm": {
+  "file": "tree_palm.glb",
+  "tris": 3392,
+  "min": [
+   -3.113,
+   -0.188,
+   -3.626
+  ],
+  "max": [
+   3.481,
+   13.996,
+   3.477
+  ],
+  "parts": [
+   "tree_palm",
+   "tree_palm.001"
+  ],
+  "kb": 307
+ },
+ "bench": {
+  "file": "bench.glb",
+  "tris": 1288,
+  "min": [
+   -0.914,
+   -0.0,
+   -0.273
+  ],
+  "max": [
+   0.914,
+   0.868,
+   0.319
+  ],
+  "parts": [
+   "bench"
+  ],
+  "kb": 49
+ },
+ "rack": {
+  "file": "rack.glb",
+  "tris": 4500,
+  "min": [
+   -0.599,
+   -0.0,
+   -0.882
+  ],
+  "max": [
+   0.519,
+   0.795,
+   0.874
+  ],
+  "parts": [
+   "rack"
+  ],
+  "kb": 114
+ },
+ "trash": {
+  "file": "trash.glb",
+  "tris": 3776,
+  "min": [
+   -0.364,
+   -0.001,
+   -0.364
+  ],
+  "max": [
+   0.364,
+   0.896,
+   0.364
+  ],
+  "parts": [
+   "trash"
+  ],
+  "kb": 193
+ },
+ "lamp": {
+  "file": "lamp.glb",
+  "tris": 2180,
+  "min": [
+   -0.21,
+   0.0,
+   -0.21
+  ],
+  "max": [
+   0.21,
+   4.7,
+   0.21
+  ],
+  "parts": [
+   "lamp_glass",
+   "lamp_metal"
+  ],
+  "kb": 151
+ },
+ "mister": {
+  "file": "mister.glb",
+  "tris": 1928,
+  "min": [
+   -0.286,
+   0.0,
+   -0.286
+  ],
+  "max": [
+   0.286,
+   2.9,
+   0.286
+  ],
+  "parts": [
+   "mister"
+  ],
+  "kb": 126
+ },
+ "fountain": {
+  "file": "fountain.glb",
+  "tris": 2692,
+  "min": [
+   -0.225,
+   -0.5,
+   -0.228
+  ],
+  "max": [
+   0.225,
+   0.5,
+   0.228
+  ],
+  "parts": [
+   "fountain"
+  ],
+  "kb": 238
+ },
+ "table": {
+  "file": "table.glb",
+  "tris": 6999,
+  "min": [
+   -0.897,
+   0.0,
+   -0.897
+  ],
+  "max": [
+   0.897,
+   0.746,
+   0.897
+  ],
+  "parts": [
+   "table"
+  ],
+  "kb": 361
+ },
+ "chess": {
+  "file": "chess.glb",
+  "tris": 1982,
+  "min": [
+   -0.454,
+   -0.0,
+   -0.451
+  ],
+  "max": [
+   0.45,
+   0.749,
+   0.451
+  ],
+  "parts": [
+   "chess"
+  ],
+  "kb": 109
+ },
+ "bike": {
+  "file": "bike.glb",
+  "tris": 8999,
+  "min": [
+   -0.25,
+   0.001,
+   -0.895
+  ],
+  "max": [
+   0.244,
+   0.964,
+   0.895
+  ],
+  "parts": [
+   "bike"
+  ],
+  "kb": 322
+ },
+ "spring_toy": {
+  "file": "spring_toy.glb",
+  "tris": 4500,
+  "min": [
+   -0.29,
+   -0.424,
+   -0.211
+  ],
+  "max": [
+   0.452,
+   0.395,
+   0.252
+  ],
+  "parts": [
+   "spring_toy"
+  ],
+  "kb": 146
+ },
+ "swing": {
+  "file": "swing.glb",
+  "tris": 1128,
+  "min": [
+   -0.607,
+   0.001,
+   -0.485
+  ],
+  "max": [
+   0.629,
+   1.503,
+   0.46
+  ],
+  "parts": [
+   "swing"
+  ],
+  "kb": 65
+ },
+ "slide": {
+  "file": "slide.glb",
+  "tris": 1728,
+  "min": [
+   -1.128,
+   -0.043,
+   -0.429
+  ],
+  "max": [
+   1.128,
+   1.5,
+   0.429
+  ],
+  "parts": [
+   "slide"
+  ],
+  "kb": 96
+ },
+ "tree_linden_far": {
+  "file": "tree_linden_far.glb",
+  "tris": 919,
+  "min": [
+   -1.657,
+   -1.024,
+   -2.142
+  ],
+  "max": [
+   1.883,
+   5.352,
+   1.71
+  ],
+  "parts": [
+   "tree_linden",
+   "tree_linden.001"
+  ],
+  "kb": 86
+ },
+ "tree_oak_far": {
+  "file": "tree_oak_far.glb",
+  "tris": 2104,
+  "min": [
+   -6.535,
+   -0.85,
+   -5.21
+  ],
+  "max": [
+   3.617,
+   13.426,
+   3.587
+  ],
+  "parts": [
+   "tree_oak",
+   "tree_oak.001"
+  ],
+  "kb": 185
+ },
+ "tree_melia_far": {
+  "file": "tree_melia_far.glb",
+  "tris": 3079,
+  "min": [
+   -3.001,
+   -0.919,
+   -3.826
+  ],
+  "max": [
+   2.83,
+   6.737,
+   3.982
+  ],
+  "parts": [
+   "tree_melia",
+   "tree_melia.001",
+   "tree_melia.002"
+  ],
+  "kb": 180
+ },
+ "car_low": {
+  "file": "car_low.glb",
+  "tris": 889,
+  "min": [
+   -1.07,
+   -0.01,
+   -2.41
+  ],
+  "max": [
+   1.093,
+   1.442,
+   2.348
+  ],
+  "parts": [
+   "body"
+  ],
+  "kb": 58
+ },
+ "plant_grass_a": {
+  "file": "plant_grass_a.glb",
+  "tris": 1179,
+  "min": [
+   -0.248,
+   -0.017,
+   -0.216
+  ],
+  "max": [
+   0.248,
+   0.634,
+   0.216
+  ],
+  "parts": [
+   "leaf"
+  ],
+  "kb": 169
+ },
+ "plant_grass_b": {
+  "file": "plant_grass_b.glb",
+  "tris": 1200,
+  "min": [
+   -0.266,
+   -0.007,
+   -0.324
+  ],
+  "max": [
+   0.266,
+   0.6,
+   0.324
+  ],
+  "parts": [
+   "leaf"
+  ],
+  "kb": 90
+ },
+ "plant_flower_a": {
+  "file": "plant_flower_a.glb",
+  "tris": 1200,
+  "min": [
+   -0.169,
+   -0.006,
+   -0.163
+  ],
+  "max": [
+   0.169,
+   0.159,
+   0.163
+  ],
+  "parts": [
+   "leaf",
+   "leaf_flower"
+  ],
+  "kb": 124
+ },
+ "plant_flower_b": {
+  "file": "plant_flower_b.glb",
+  "tris": 1197,
+  "min": [
+   -0.169,
+   -0.004,
+   -0.17
+  ],
+  "max": [
+   0.169,
+   0.265,
+   0.17
+  ],
+  "parts": [
+   "leaf",
+   "leaf_flower"
+  ],
+  "kb": 83
+ },
+ "plant_shrub_a": {
+  "file": "plant_shrub_a.glb",
+  "tris": 1200,
+  "min": [
+   -0.495,
+   -0.009,
+   -0.447
+  ],
+  "max": [
+   0.495,
+   0.394,
+   0.447
+  ],
+  "parts": [
+   "leaf"
+  ],
+  "kb": 76
+ },
+ "plant_lawn_a": {
+  "file": "plant_lawn_a.glb",
+  "tris": 1162,
+  "min": [
+   -0.285,
+   -0.007,
+   -0.273
+  ],
+  "max": [
+   0.285,
+   0.128,
+   0.273
+  ],
+  "parts": [
+   "leaf"
+  ],
+  "kb": 79
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "families": {
+  "rb": {
+   "root": "Bip01",
+   "anims": {
+    "m": "rb_anim_m.glb",
+    "f": "rb_anim_f.glb"
+   }
+  }
+ },
+ "people": [
+  {
+   "name": "Construction_Male_03",
+   "file": "Construction_Male_03.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.848,
+   "share": 2.8,
+   "size": 0.94
+  },
+  {
+   "name": "Delivery_Male_01",
+   "file": "Delivery_Male_01.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.816,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_03",
+   "file": "Female_Adult_03.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.739,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_05",
+   "file": "Female_Adult_05.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.736,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_07",
+   "file": "Female_Adult_07.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.723,
+   "share": 2,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_08",
+   "file": "Female_Adult_08.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.735,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_11",
+   "file": "Female_Adult_11.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.736,
+   "share": 2.8,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_12",
+   "file": "Female_Adult_12.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.727,
+   "share": 5.7,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Adult_14",
+   "file": "Female_Adult_14.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.744,
+   "share": 2,
+   "size": 0.94
+  },
+  {
+   "name": "Female_Child_01",
+   "file": "Female_Child_01.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "child",
+   "height": 1.433,
+   "share": 0.5,
+   "size": 1
+  },
+  {
+   "name": "Female_Party_02",
+   "file": "Female_Party_02.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.79,
+   "share": 2.8,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_02",
+   "file": "Male_Adult_02.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.823,
+   "share": 2,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_04",
+   "file": "Male_Adult_04.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.869,
+   "share": 2.8,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_06",
+   "file": "Male_Adult_06.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.831,
+   "share": 2,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_07",
+   "file": "Male_Adult_07.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.821,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_09",
+   "file": "Male_Adult_09.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.822,
+   "share": 5.7,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_10",
+   "file": "Male_Adult_10.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.831,
+   "share": 5.7,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_12",
+   "file": "Male_Adult_12.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.807,
+   "share": 2.8,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_17",
+   "file": "Male_Adult_17.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.812,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Adult_18",
+   "file": "Male_Adult_18.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.813,
+   "share": 2.8,
+   "size": 0.94
+  },
+  {
+   "name": "Male_Child_01",
+   "file": "Male_Child_01.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "child",
+   "height": 1.433,
+   "share": 3,
+   "size": 1
+  },
+  {
+   "name": "Male_Child_02",
+   "file": "Male_Child_02.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "child",
+   "height": 1.426,
+   "share": 1.5,
+   "size": 1
+  },
+  {
+   "name": "Medical_Female_01",
+   "file": "Medical_Female_01.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.739,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Sports_Female_02",
+   "file": "Sports_Female_02.glb",
+   "family": "rb",
+   "g": "f",
+   "age": "adult",
+   "height": 1.737,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Sports_Male_03",
+   "file": "Sports_Male_03.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.843,
+   "share": 5.5,
+   "size": 0.94
+  },
+  {
+   "name": "Wood_Male_01",
+   "file": "Wood_Male_01.glb",
+   "family": "rb",
+   "g": "m",
+   "age": "adult",
+   "height": 1.814,
+   "share": 5.5,
+   "size": 0.94
+  }
+ ]
+}

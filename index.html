@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe3f2">
+<title>East 12th Street: plan the sidewalk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b3fa6'/%3E%3Crect x='14.5' y='16' width='3' height='10' fill='%237a5638'/%3E%3Ccircle cx='16' cy='12' r='8' fill='%233f9b4b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/chess.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D model of East 12th Street between Avenida de la Fuente and 35th Avenue"></canvas>
+
+<header class="top">
+  <section class="glass place">
+    <h1 data-t="title">East 12th Street</h1>
+    <p data-t="sub">Avenida de la Fuente to 35th Avenue</p>
+    <dl class="stats" aria-label="On this sidewalk">
+      <div><dd id="s-walk">0</dd><dt data-t="walk">Sidewalk</dt></div>
+      <div><dd id="s-trees">0</dd><dt data-t="trees">Trees</dt></div>
+      <div><dd id="s-seats">0</dd><dt data-t="seats">Seats</dt></div>
+      <div><dd id="s-lights">0</dd><dt data-t="lights">Lights</dt></div>
+      <div><dd id="s-bikes">0</dd><dt data-t="bikes">Bike parking</dt></div>
+      <div><dd id="s-water">0</dd><dt data-t="water">Water</dt></div>
+    </dl>
+  </section>
+
+  <div class="glass switch" role="group" aria-label="Street design">
+    <button type="button" data-state="today" aria-pressed="true" data-t="today">Today</button>
+    <button type="button" data-state="proposed" aria-pressed="false" data-t="proposed">Proposed</button>
+  </div>
+
+  <div class="corner">
+    <div class="glass group">
+      <button class="btn" id="eye" type="button" data-t="up">Fly up high</button>
+      <button class="btn" id="bike" type="button" aria-pressed="false">Ride a bike</button>
+      <button class="btn" id="undo" type="button" data-t="undo" disabled>Undo</button>
+      <button class="btn" id="clear" type="button" data-t="clear" disabled>Start over</button>
+    </div>
+    <div class="glass group">
+      <button class="btn icon" id="time" type="button" aria-label="Switch to night" title="Switch to night">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="btn" id="lang" type="button">Español</button>
+      <button class="btn icon" id="gear" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings">
+        <svg class="gear" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="glass settings" id="settings" role="dialog" aria-labelledby="gfxLabel" hidden>
+  <p class="settings-label" id="gfxLabel" data-t="gfx">Graphics</p>
+  <div class="seg" role="radiogroup" aria-labelledby="gfxLabel">
+    <button type="button" role="radio" aria-checked="true" data-gfx="high" data-t="gfxHigh">High</button>
+    <button type="button" role="radio" aria-checked="false" data-gfx="medium" data-t="gfxMed">Medium</button>
+    <button type="button" role="radio" aria-checked="false" data-gfx="low" data-t="gfxLow">Low</button>
+  </div>
+  <p class="settings-note" data-t="gfxNote">Lower it if the street moves slowly or the computer gets hot.</p>
+  <a class="settings-link" href="credits.html" target="_blank" rel="noopener" data-t="credits">Credits</a>
+</div>
+
+<div class="glass phone" id="phone" role="dialog" aria-labelledby="phoneText" hidden>
+  <p id="phoneText" data-t="phoneNote">This street works best on a laptop or desktop computer. On a phone, some controls won’t fit.</p>
+  <button class="btn" id="phoneGo" type="button" data-t="phoneGo">Continue anyway</button>
+</div>
+
+<div class="minimap" id="compass" role="img" aria-label="Map">
+  <canvas aria-hidden="true"></canvas><b class="north" aria-hidden="true">N</b><strong class="facing">N</strong>
+</div>
+<div class="crosshair" aria-hidden="true"></div>
+<div class="glass help" id="help">
+  <p data-t="clickToPlay">Drag with the mouse to look around</p>
+  <dl>
+    <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd data-t="kMove">Move</dd></div>
+    <div><dt><kbd data-t="kMouse">Drag</kbd></dt><dd data-t="kLook">Look</dd></div>
+    <div><dt><kbd>W</kbd> <kbd>W</kbd></dt><dd data-t="kRun">Run</dd></div>
+    <div><dt><kbd data-t="kSpace">Space</kbd> <kbd>Shift</kbd></dt><dd data-t="kUp">Fly up; fly down or crouch</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd data-t="kHigh">Fly up high or land</dd></div>
+    <div><dt><kbd>1</kbd>&ndash;<kbd>8</kbd></dt><dd data-t="kPick">Open a group</dd></div>
+    <div><dt><kbd data-t="kWheel">Wheel</kbd></dt><dd data-t="kNext">Next choice</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd data-t="kColour">Next colour</dd></div>
+    <div><dt><kbd data-t="kClick">Click</kbd></dt><dd data-t="kPlace">Place it</dd></div>
+    <div><dt><kbd>R</kbd> <kbd>X</kbd> <kbd>M</kbd></dt><dd data-t="kEdit">Turn, remove or move what you picked</dd></div>
+    <div><dt><kbd>B</kbd></dt><dd data-t="kBike">Ride a bike or walk</dd></div>
+    <div><dt><kbd data-t="kEsc">Esc</kbd></dt><dd data-t="kBack">Get the mouse back</dd></div>
+  </dl>
+</div>
+<div class="stick" id="stick" role="img" aria-label="Move"><i id="knob"></i></div>
+<div class="lift">
+  <button type="button" id="up" aria-label="Fly up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="down" aria-label="Fly down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<footer class="bottom">
+  <p class="hint" id="hint" role="status" aria-live="polite"></p>
+  <div class="glass bar" id="sel" hidden>
+    <button class="btn" id="move" type="button"><kbd>M</kbd><span data-t="move">Move</span></button>
+    <button class="btn" id="turn" type="button"><kbd>R</kbd><span data-t="turn">Turn</span></button>
+    <button class="btn" id="play" type="button" hidden><kbd>P</kbd><span data-t="play">Play chess</span></button>
+    <button class="btn warn" id="remove" type="button"><kbd>X</kbd><span data-t="remove">Remove</span></button>
+  </div>
+  <div class="glass bar" id="ask" hidden>
+    <span id="askText"></span>
+    <button class="btn warn" id="askYes" type="button" data-t="clearYes">Remove them</button>
+    <button class="btn" id="askNo" type="button" data-t="clearNo">Keep them</button>
+  </div>
+
+  <div class="glass bar" id="chessAsk" role="dialog" aria-labelledby="chessAskText" hidden>
+    <span id="chessAskText" data-t="chessAsk">Want to play chess?</span>
+    <button class="btn" id="chessYes" type="button"><kbd>Y</kbd><span data-t="chessYes">Play</span></button>
+    <button class="btn" id="chessNo" type="button"><kbd>N</kbd><span data-t="chessNo">Not now</span></button>
+  </div>
+
+  <section class="glass tray" id="tray" hidden aria-label="Choices">
+    <div class="tiles" id="tiles" role="radiogroup"></div>
+    <div class="detail">
+      <div class="what"><strong id="dName"></strong><span id="dFacts"></span></div>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
+    </div>
+  </section>
+  <nav class="glass dock" id="dock" role="toolbar" aria-label="Things to place"></nav>
+</footer>
+
+<div class="loading" id="loading">
+  <div class="glass">
+    <h2 data-t="title">East 12th Street</h2>
+    <p id="loadText">Loading the block</p>
+    <div class="meter"><i id="loadBar"></i></div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

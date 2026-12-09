@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Construction_Male_03",
+  "tris": 9376,
+  "height": 1.848
+ },
+ {
+  "name": "Delivery_Male_01",
+  "tris": 6800,
+  "height": 1.816
+ },
+ {
+  "name": "Female_Adult_02",
+  "tris": 8940,
+  "height": 1.735
+ },
+ {
+  "name": "Female_Adult_03",
+  "tris": 9208,
+  "height": 1.739
+ },
+ {
+  "name": "Female_Adult_05",
+  "tris": 8288,
+  "height": 1.736
+ },
+ {
+  "name": "Female_Adult_07",
+  "tris": 8308,
+  "height": 1.723
+ },
+ {
+  "name": "Female_Adult_08",
+  "tris": 8276,
+  "height": 1.735
+ },
+ {
+  "name": "Female_Adult_11",
+  "tris": 8896,
+  "height": 1.736
+ },
+ {
+  "name": "Female_Adult_12",
+  "tris": 8774,
+  "height": 1.727
+ },
+ {
+  "name": "Female_Adult_14",
+  "tris": 8724,
+  "height": 1.744
+ },
+ {
+  "name": "Female_Adult_15",
+  "tris": 9832,
+  "height": 1.739
+ },
+ {
+  "name": "Female_Child_01",
+  "tris": 7102,
+  "height": 1.433
+ },
+ {
+  "name": "Female_Party_02",
+  "tris": 9874,
+  "height": 1.79
+ },
+ {
+  "name": "Gardener_Male_01",
+  "tris": 7470,
+  "height": 1.812
+ },
+ {
+  "name": "Male_Adult_01",
+  "tris": 7440,
+  "height": 1.824
+ },
+ {
+  "name": "Male_Adult_02",
+  "tris": 7312,
+  "height": 1.823
+ },
+ {
+  "name": "Male_Adult_04",
+  "tris": 8684,
+  "height": 1.869
+ },
+ {
+  "name": "Male_Adult_05",
+  "tris": 7836,
+  "height": 1.812
+ },
+ {
+  "name": "Male_Adult_06",
+  "tris": 7456,
+  "height": 1.831
+ },
+ {
+  "name": "Male_Adult_07",
+  "tris": 7588,
+  "height": 1.821
+ },
+ {
+  "name": "Male_Adult_08",
+  "tris": 7364,
+  "height": 1.826
+ },
+ {
+  "name": "Male_Adult_09",
+  "tris": 7426,
+  "height": 1.822
+ },
+ {
+  "name": "Male_Adult_10",
+  "tris": 6732,
+  "height": 1.831
+ },
+ {
+  "name": "Male_Adult_12",
+  "tris": 6722,
+  "height": 1.807
+ },
+ {
+  "name": "Male_Adult_13",
+  "tris": 6710,
+  "height": 1.806
+ },
+ {
+  "name": "Male_Adult_14",
+  "tris": 6842,
+  "height": 1.796
+ },
+ {
+  "name": "Male_Adult_17",
+  "tris": 7084,
+  "height": 1.812
+ },
+ {
+  "name": "Male_Adult_18",
+  "tris": 6434,
+  "height": 1.813
+ },
+ {
+  "name": "Male_Adult_20",
+  "tris": 7120,
+  "height": 1.805
+ },
+ {
+  "name": "Male_Child_01",
+  "tris": 6660,
+  "height": 1.433
+ },
+ {
+  "name": "Male_Child_02",
+  "tris": 7310,
+  "height": 1.426
+ },
+ {
+  "name": "Medical_Female_01",
+  "tris": 8328,
+  "height": 1.739
+ },
+ {
+  "name": "Sports_Female_02",
+  "tris": 8580,
+  "height": 1.737
+ },
+ {
+  "name": "Sports_Male_02",
+  "tris": 8146,
+  "height": 1.821
+ },
+ {
+  "name": "Sports_Male_03",
+  "tris": 9534,
+  "height": 1.843
+ },
+ {
+  "name": "Wood_Male_01",
+  "tris": 7108,
+  "height": 1.814
+ }
+]

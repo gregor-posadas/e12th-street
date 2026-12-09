@@ -1,0 +1,132 @@
+/* The chess table: a pane of glass over the street, like the rest of the page (see app.css).
+   It borrows the page's colours when they are there and falls back to the same values when it is opened on its own.
+   Everything is under .chess-overlay, so nothing here touches the page. */
+.chess-overlay {
+  --cx-ink: var(--ink, #0f1b2d);
+  --cx-soft: var(--ink-soft, rgba(15, 27, 45, .72));
+  --cx-glass: var(--glass, rgba(255, 255, 255, .56));
+  --cx-strong: var(--glass-strong, rgba(255, 255, 255, .82));
+  --cx-press: var(--glass-press, rgba(255, 255, 255, .38));
+  --cx-rim: var(--rim, rgba(255, 255, 255, .78));
+  --cx-hair: var(--hair, rgba(15, 27, 45, .12));
+  --cx-lift: var(--lift, inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .22), 0 14px 34px rgba(15, 27, 45, .2), 0 2px 6px rgba(15, 27, 45, .1));
+  --cx-blur: var(--blur, blur(22px) saturate(185%));
+  --cx-accent: var(--accent, #1b3fa6);
+  --cx-accent-ink: var(--accent-ink, #ffffff);
+  --cx-warn: var(--warn, #d4315c);
+  --cx-font: var(--font, 'Figtree', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif);
+  --cx-ease: var(--ease, cubic-bezier(.2, .8, .2, 1));
+  --cx-cobalt: #1b3fa6;                 /* the board keeps its own colours by day and by night */
+  --cx-board: min(68vh, 560px);
+
+  position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px; overflow: auto;
+  background: rgba(15, 27, 45, .34);
+  color: var(--cx-ink); font: 500 15px/1.35 var(--cx-font); letter-spacing: .005em; -webkit-font-smoothing: antialiased;
+}
+:where(.chess-overlay) *, :where(.chess-overlay) *::before, :where(.chess-overlay) *::after { box-sizing: border-box; }
+:where(.chess-overlay) button { font: inherit; color: inherit; cursor: pointer; border: 0; margin: 0; padding: 0; background: none; -webkit-tap-highlight-color: transparent; }
+:where(.chess-overlay) :focus-visible { outline: 3px solid var(--cx-accent); outline-offset: 2px; }
+.chess-overlay [hidden] { display: none !important; }
+:where(.chess-overlay) p, :where(.chess-overlay) h2 { margin: 0; }
+
+.chess-card {
+  display: grid; grid-template-columns: auto 284px; gap: 22px; padding: 20px;
+  background: var(--cx-glass); -webkit-backdrop-filter: var(--cx-blur); backdrop-filter: var(--cx-blur);
+  border: 1px solid var(--cx-rim); border-radius: 28px; box-shadow: var(--cx-lift);
+  animation: chess-rise .22s var(--cx-ease);
+}
+@keyframes chess-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+
+/* ---- the board ---- */
+.chess-boardwrap { position: relative; width: var(--cx-board); height: var(--cx-board); }
+.chess-board {
+  width: 100%; height: 100%; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(15, 27, 45, .22), 0 8px 20px rgba(15, 27, 45, .16);
+}
+.chess-board .chess-sq { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: 0; background: var(--sq); cursor: default; transition: background-color .16s; }
+.chess-sq.is-light { --sq: #eef1f8; --sq-last: #f3e2a4; --sq-check: #f6b9c8; --sq-coord: #5f74b3; }
+.chess-sq.is-dark { --sq: #8fa4d8; --sq-last: #d8bf6c; --sq-check: #e9839c; --sq-coord: #f4f6fc; }
+.chess-board .chess-sq.is-live { cursor: pointer; }
+.chess-sq.is-last { background: var(--sq-last); }
+.chess-sq.is-check { background: var(--sq-check); box-shadow: inset 0 0 0 4px #d4315c; }
+.chess-sq.is-sel { box-shadow: inset 0 0 0 4px var(--cx-cobalt); }
+.chess-board .chess-sq:focus-visible { outline: 3px solid var(--cx-cobalt); outline-offset: -3px; box-shadow: inset 0 0 0 6px #fff; z-index: 1; }
+
+.chess-ph { width: 86%; height: 86%; display: grid; place-items: center; pointer-events: none; }
+.chess-pc { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 1.5px 1px rgba(15, 27, 45, .3)); }
+.chess-pc path, .chess-pc circle { stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.chess-pc-w path, .chess-pc-w circle { fill: #fffdf8; stroke: #18203a; }
+.chess-pc-b path, .chess-pc-b circle { fill: #1d2742; stroke: #0a0f1f; }
+.chess-pc .chess-d { fill: none; stroke-width: 1.4; }
+.chess-pc-b .chess-d { stroke: #a9b6da; }
+.chess-pc .chess-e { stroke: none; }
+.chess-pc-w .chess-e { fill: #18203a; }
+.chess-pc-b .chess-e { fill: #dfe6f8; }
+.chess-sq.is-landed .chess-pc { animation: chess-land .2s var(--cx-ease); }
+@keyframes chess-land { from { transform: scale(.84); opacity: .5; } }
+
+/* where the picked piece may go: a dot on an empty square, a ring around a piece it can take */
+.chess-mark { position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; border-radius: 50%; background: rgba(15, 27, 45, .34); opacity: 0; pointer-events: none; }
+.chess-sq.is-target .chess-mark { opacity: 1; }
+.chess-sq.is-capture .chess-mark { opacity: 1; width: 94%; height: 94%; background: none; border: 5px solid rgba(15, 27, 45, .42); }
+.chess-sq.is-live:hover .chess-mark { background: rgba(15, 27, 45, .5); }
+.chess-sq.is-capture.is-live:hover .chess-mark { background: none; border-color: rgba(15, 27, 45, .62); }
+
+.chess-coord { position: absolute; font: 700 11px/1 var(--cx-font); color: var(--sq-coord); pointer-events: none; }
+.chess-rank { left: 4px; top: 4px; }
+.chess-file { right: 4px; bottom: 3px; }
+
+/* ---- choosing a piece for a pawn that crossed the board ---- */
+.chess-promo {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; padding: 14px 14px 12px;
+  background: var(--cx-strong); -webkit-backdrop-filter: var(--cx-blur); backdrop-filter: var(--cx-blur);
+  border: 1px solid var(--cx-rim); border-radius: 22px; box-shadow: var(--cx-lift);
+}
+.chess-promo-title { font-weight: 700; font-size: 15px; text-align: center; margin-bottom: 8px; white-space: nowrap; }
+.chess-promo-row { display: flex; gap: 6px; }
+.chess-promo-btn { width: 74px; padding: 6px 4px 8px; border-radius: 16px; display: grid; justify-items: center; gap: 2px; font-weight: 700; font-size: 13.5px; transition: background-color .14s; }
+.chess-promo-btn .chess-pc { width: 52px; height: 52px; }
+.chess-promo-btn:hover { background: var(--cx-hair); }
+
+/* ---- the side: what is happening, who plays, what was taken, the buttons ---- */
+.chess-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.chess-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chess-title { font: 800 23px/1.08 var(--cx-font); letter-spacing: -.012em; }
+.chess-says { display: grid; gap: 3px; min-height: 64px; align-content: start; }
+.chess-status { font-weight: 700; font-size: 17px; line-height: 1.25; text-wrap: balance; }
+.chess-last { font-weight: 600; font-size: 13.5px; color: var(--cx-soft); min-height: 18px; }
+
+.chess-field { display: grid; gap: 4px; }
+.chess-label { font-weight: 600; font-size: 13px; color: var(--cx-soft); }
+.chess-seg { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 2px; padding: 4px; border-radius: 999px; background: var(--cx-hair); }
+.chess-seg button { min-height: 36px; padding: 0 6px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--cx-soft); white-space: nowrap; transition: background-color .18s, color .18s, box-shadow .18s; }
+.chess-seg button:hover { color: var(--cx-ink); }
+.chess-seg button[aria-pressed="true"] { background: var(--cx-accent); color: var(--cx-accent-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 4px 12px rgba(27, 63, 166, .3); }
+
+.chess-taken { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--cx-hair); }
+.chess-taken-box { display: grid; gap: 2px; }
+.chess-taken-row { display: flex; flex-wrap: wrap; align-items: center; min-height: 26px; font-weight: 600; font-size: 13.5px; color: var(--cx-soft); }
+/* taken pieces lie on a strip of the board's own blue, where white and black both show */
+.chess-taken-row[role="img"] { justify-self: start; padding: 2px 9px 2px 5px; border-radius: 9px; background: #8fa4d8; box-shadow: inset 0 0 0 1px rgba(15, 27, 45, .14); }
+.chess-taken-row .chess-pc { width: 22px; height: 22px; margin-right: -4px; }
+
+.chess-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.chess-btn { min-height: 40px; padding: 0 15px; border-radius: 999px; font-weight: 700; font-size: 14.5px; white-space: nowrap; background: var(--cx-glass); box-shadow: inset 0 0 0 1px var(--cx-hair); transition: background-color .14s, transform .12s var(--cx-ease); }
+.chess-btn:hover:not(:disabled) { background: var(--cx-strong); }
+.chess-btn:active:not(:disabled) { background: var(--cx-press); transform: scale(.97); }
+.chess-btn:disabled { color: var(--cx-soft); opacity: .5; cursor: default; }
+.chess-head .chess-btn { min-height: 36px; }
+.chess-keys { font-weight: 500; font-size: 12.5px; line-height: 1.35; color: var(--cx-soft); }
+
+/* ---- a narrow window: the side goes under the board ---- */
+@media (max-width: 900px) {
+  .chess-overlay { --cx-board: min(56vh, 560px, calc(100vw - 78px)); place-items: start center; }
+  .chess-card { grid-template-columns: var(--cx-board); gap: 16px; }
+  .chess-says { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chess-overlay *, .chess-overlay *::before, .chess-overlay *::after { transition: none !important; animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .chess-card, .chess-promo { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--cx-strong); }
+}
