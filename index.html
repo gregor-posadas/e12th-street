@@ -58,7 +58,15 @@
 </header>
 
 <div class="glass settings" id="settings" role="dialog" aria-labelledby="gfxLabel" hidden>
-  <p class="settings-label" id="gfxLabel" data-t="gfx">Graphics</p>
+  <p class="settings-label" id="gotoLabel" data-t="goto">Go to</p>
+  <div class="places" role="group" aria-labelledby="gotoLabel">
+    <button type="button" data-place="curyj" data-t="pCuryj">CURYJ</button>
+    <button type="button" data-place="corner35" data-t="pCorner35">35th &amp; East 12th</button>
+    <button type="button" data-place="market" data-t="pMarket">Public Market</button>
+    <button type="button" data-place="avenida" data-t="pAvenida">Avenida de la Fuente</button>
+    <button type="button" data-place="bart" data-t="pBart">BART station</button>
+  </div>
+  <p class="settings-label gfx-label" id="gfxLabel" data-t="gfx">Graphics</p>
   <div class="seg" role="radiogroup" aria-labelledby="gfxLabel">
     <button type="button" role="radio" aria-checked="true" data-gfx="high" data-t="gfxHigh">High</button>
     <button type="button" role="radio" aria-checked="false" data-gfx="medium" data-t="gfxMed">Medium</button>

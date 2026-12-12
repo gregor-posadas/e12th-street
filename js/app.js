@@ -48,7 +48,7 @@ const TEXT = {
     narrower: (a) => `Today this sidewalk is about ${a} feet wide.`,
     loading: 'Loading the block', loadFail: 'The block did not load. Check the connection and reload the page.',
     toNight: 'Switch to night', toDay: 'Switch to day',
-    settings: 'Settings', gfx: 'Graphics', gfxHigh: 'High', gfxMed: 'Medium', gfxLow: 'Low', gfxNote: 'Lower it if the street moves slowly or the computer gets hot.',
+    settings: 'Settings', goto: 'Go to', pCuryj: 'CURYJ', pCorner35: '35th & East 12th', pMarket: 'Public Market', pAvenida: 'Avenida de la Fuente', pBart: 'BART station', gfx: 'Graphics', gfxHigh: 'High', gfxMed: 'Medium', gfxLow: 'Low', gfxNote: 'Lower it if the street moves slowly or the computer gets hot.',
     credits: 'Credits', gfxSlow: 'Moving slowly? Lower the graphics under the gear button, top right.',
     phoneNote: 'This street works best on a laptop or desktop computer. On a phone, some controls won’t fit.', phoneGo: 'Continue anyway',
     up: 'Fly up high', land: 'Land', flyUp: 'Fly up', flyDown: 'Fly down', moveStick: 'Move',
@@ -82,7 +82,7 @@ const TEXT = {
     narrower: (a) => `Hoy esta banqueta mide unos ${a} pies de ancho.`,
     loading: 'Cargando la cuadra', loadFail: 'La cuadra no cargó. Revisa la conexión y vuelve a cargar la página.',
     toNight: 'Cambiar a noche', toDay: 'Cambiar a día',
-    settings: 'Ajustes', gfx: 'Gráficos', gfxHigh: 'Altos', gfxMed: 'Medios', gfxLow: 'Bajos', gfxNote: 'Bájalos si la calle se mueve lento o la computadora se calienta.',
+    settings: 'Ajustes', goto: 'Ir a', pCuryj: 'CURYJ', pCorner35: 'Avenida 35 y East 12th', pMarket: 'Public Market', pAvenida: 'Avenida de la Fuente', pBart: 'Estación del BART', gfx: 'Gráficos', gfxHigh: 'Altos', gfxMed: 'Medios', gfxLow: 'Bajos', gfxNote: 'Bájalos si la calle se mueve lento o la computadora se calienta.',
     credits: 'Créditos', gfxSlow: '¿Va lento? Baja los gráficos con el botón del engrane, arriba a la derecha.',
     phoneNote: 'Esta calle funciona mejor en una computadora portátil o de escritorio. En un teléfono, algunos controles no caben.', phoneGo: 'Continuar de todos modos',
     up: 'Volar alto', land: 'Aterrizar', flyUp: 'Subir', flyDown: 'Bajar', moveStick: 'Moverse',
@@ -203,6 +203,7 @@ function openSettings(open) {
   if (open) (document.querySelector('[data-gfx][aria-checked="true"]') || $('[data-gfx]')).focus();
 }
 $('#gear').addEventListener('click', (e) => { e.stopPropagation(); openSettings($('#settings').hidden); });
+document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.place)));
 document.querySelectorAll('[data-gfx]').forEach(b => b.addEventListener('click', () => { setGraphics(b.dataset.gfx); try { localStorage.setItem('e12.graphics', gfx); } catch { /* private mode */ } }));
 addEventListener('pointerdown', (e) => { if (!$('#settings').hidden && !e.target.closest('#settings, #gear')) openSettings(false); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#settings').hidden) { openSettings(false); $('#gear').focus(); } });
@@ -1035,6 +1036,26 @@ function startView() {
   const L = Math.hypot(o.x - c.x, o.z - c.z), nx = (o.x - c.x) / L, nz = (o.z - c.z) / L, ax = -nz, az = nx;
   const px = c.x + nx * 14.6 - ax * 3.5, pz = c.z + nz * 14.6 - az * 3.5, tx = c.x + ax * 7, tz = c.z + az * 7;
   player.place(px, 1.75, pz, Math.atan2(-(tx - px), -(tz - pz)), Math.atan2(3.3 - 1.75, Math.hypot(tx - px, tz - pz)));
+}
+// Places a visitor would look for, as viewpoints (page s, off; where to look; how high to look). Gregor, Dec 11:
+// "keep trying to improve it"; from CURYJ to BART is a long walk on WASD, so the settings panel has a Go to list.
+const PLACES = {
+  curyj: null,                                             // startView(): across 35th from the CURYJ sign
+  corner35: [318, 3, 332, 14, 2.5],                        // NW corner of 35th, looking across the crossing
+  market: [204, 9, 194, -5, 4],                            // from the north parking lane, the Public Market's front
+  avenida: [228, 24, 221, 60, 2.5],                        // the mouth of the Avenida, looking down the plaza
+  bart: [221, 52, 221, 100, 5],                            // halfway down the plaza, the viaduct ahead
+};
+function goTo(id) {
+  if (!path || !(id in PLACES)) return;
+  if (player.bike) setBike(false);
+  const v = PLACES[id];
+  if (!v) startView();
+  else {
+    const p = path.at(v[0], 'old', v[1]), q = path.at(v[2], 'old', v[3]), d = Math.hypot(q.x - p.x, q.z - p.z);
+    player.place(p.x, 1.75, p.z, Math.atan2(-(q.x - p.x), -(q.z - p.z)), Math.atan2(v[4] - 1.75, d));
+  }
+  $('#eye').textContent = T('up'); select(null); openSettings(false);
 }
 /** Fly up for the view from above, or land on the sidewalk below. */
 function upOrDown() {

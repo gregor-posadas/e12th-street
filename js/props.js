@@ -541,7 +541,7 @@ export function carField(list, offset = 0) {
 /** Chain-link panels: a see-through grey sheet with a top rail. p is one end of the panel, c its centre. */
 export function fenceField(list) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 32;
-  const x = cv.getContext('2d'); x.strokeStyle = 'rgba(120,128,134,.95)'; x.lineWidth = 2.2;
+  const x = cv.getContext('2d'); x.strokeStyle = 'rgba(158,166,172,.95)'; x.lineWidth = 2.2;   // galvanized, not black (Street View, north side)
   x.beginPath(); x.moveTo(0, 0); x.lineTo(32, 32); x.moveTo(32, 0); x.lineTo(0, 32); x.stroke();
   const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
   const g = new THREE.Group();
